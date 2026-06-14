@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM SSIAP 1 — Sécurité Incendie</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
+
+:root {
+  --feu: #D0312D;
+  --feu-sombre: #9B1C1A;
+  --feu-clair: #FDECEA;
+  --or: #F59E0B;
+  --or-clair: #FEF3C7;
+  --vert: #059669;
+  --vert-clair: #D1FAE5;
+  --bleu: #1D4ED8;
+  --bleu-clair: #DBEAFE;
+  --gris-bg: #09090B;
+  --gris-card: #18181B;
+  --gris-bord: #27272A;
+  --blanc: #FAFAFA;
+  --sub: #A1A1AA;
+  --radius: 8px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--gris-bg);
+  color: var(--blanc);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ ÉCRAN D'ACCUEIL ═══ */
+#screen-home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.home-title {
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.home-title span { color: var(--feu); }
+
+.home-sub {
+  color: var(--sub);
+  font-size: 15px;
+  margin-bottom: 40px;
+  max-width: 400px;
+  font-weight: 400;
+}
+
+.home-stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.home-stat {
+  text-align: center;
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  min-width: 90px;
+}
+
+.home-stat .num {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--blanc);
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1;
+}
+
+.home-stat .lbl {
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pseudo-box {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 24px;
+}
+
+.pseudo-box label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.pseudo-box input {
+  width: 100%;
+  background: var(--gris-bg);
+  border: 2px solid var(--gris-bord);
+  border-radius: 10px;
+  color: var(--blanc);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px 16px;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: border-color .2s;
+}
+
+.pseudo-box input:focus { border-color: var(--feu); }
+.pseudo-box input::placeholder { color: var(--gris-bord); font-weight: 400; }
+
+.btn-start {
+  background: var(--feu);
+  color: white;
+  border: 1px solid var(--feu);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 24px;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: -0.1px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-start:hover { background: var(--feu-sombre); border-color: var(--feu-sombre); }
+.btn-start:active { transform: scale(0.99); }
+.btn-start:disabled { background: var(--gris-card); border-color: var(--gris-bord); color: var(--sub); cursor: not-allowed; }
+
+.btn-leaderboard {
+  background: transparent;
+  color: var(--sub);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 24px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all .15s;
+  width: 100%;
+  max-width: 420px;
+}
+.btn-leaderboard:hover { border-color: var(--sub); color: var(--blanc); background: var(--gris-card); }
+
+/* ═══ ÉCRAN QUIZ ═══ */
+#screen-quiz { display: none; min-height: 100vh; padding: 0; }
+
+.quiz-header {
+  background: var(--gris-bg);
+  border-bottom: 1px solid var(--gris-bord);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.quiz-pseudo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--feu);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.quiz-progress-wrap { flex: 1; min-width: 150px; }
+
+.quiz-progress-bar {
+  height: 4px;
+  background: var(--gris-bord);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--feu);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+.quiz-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.quiz-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.question-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.question-text {
+  font-size: clamp(16px, 3vw, 19px);
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 8px;
+  color: var(--blanc);
+  letter-spacing: -0.2px;
+}
+
+.question-hint {
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+
+.option-item {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all .12s;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  user-select: none;
+}
+
+.option-item:hover { border-color: #3F3F46; background: #1F1F23; }
+
+.option-item.selected {
+  border-color: var(--feu);
+  background: rgba(208,49,45,0.08);
+}
+
+.option-check {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--gris-bord);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .12s;
+  font-size: 12px;
+  background: var(--gris-bg);
+}
+
+.option-item.selected .option-check {
+  background: var(--feu);
+  border-color: var(--feu);
+}
+
+.option-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--blanc);
+}
+
+.quiz-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--gris-bg);
+  border-top: 1px solid var(--gris-bord);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-prev {
+  background: transparent;
+  border: 1px solid var(--gris-bord);
+  color: var(--sub);
+  border-radius: var(--radius);
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-prev:hover { border-color: var(--sub); color: var(--blanc); }
+
+.btn-next {
+  background: var(--feu);
+  border: 1px solid var(--feu);
+  color: white;
+  border-radius: var(--radius);
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+  flex: 1;
+  max-width: 280px;
+}
+.btn-next:hover { background: var(--feu-sombre); border-color: var(--feu-sombre); }
+
+.btn-finish {
+  background: var(--or);
+  border: 1px solid var(--or);
+  color: #1a0a00;
+  border-radius: var(--radius);
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+  flex: 1;
+  max-width: 280px;
+}
+.btn-finish:hover { background: #d97706; border-color: #d97706; }
+
+/* ═══ ÉCRAN RÉSULTATS ═══ */
+#screen-results { display: none; min-height: 100vh; padding: 0; }
+
+.results-header {
+  text-align: center;
+  padding: 40px 24px 28px;
+  border-bottom: 1px solid var(--gris-bord);
+  background: var(--gris-card);
+}
+
+.score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--gris-bord);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  background: var(--gris-bg);
+}
+
+.score-num {
+  font-size: 34px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--blanc);
+  line-height: 1;
+}
+
+.score-denom {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+}
+
+.score-pct {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.score-msg {
+  font-size: 14px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+
+.results-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 120px;
+}
+
+.correction-item {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  border-left: 3px solid var(--gris-bord);
+}
+
+.correction-item.correct { border-left-color: var(--vert); }
+.correction-item.wrong { border-left-color: var(--feu); }
+.correction-item.partial { border-left-color: var(--or); }
+
+.correction-q {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blanc);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.correction-status {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.correction-item.correct .correction-status { background: var(--vert-clair); color: var(--vert); }
+.correction-item.wrong .correction-status { background: var(--feu-clair); color: var(--feu); }
+.correction-item.partial .correction-status { background: var(--or-clair); color: #92400E; }
+
+.correction-answers { font-size: 13px; color: var(--sub); }
+.correction-answers .good { color: var(--vert); font-weight: 600; }
+.correction-answers .bad { color: var(--feu); font-weight: 600; text-decoration: line-through; }
+
+.results-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--gris-bg);
+  border-top: 1px solid var(--gris-bord);
+  padding: 14px 24px;
+  display: flex;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.btn-retry {
+  flex: 1;
+  background: var(--feu);
+  border: 1px solid var(--feu);
+  color: white;
+  border-radius: var(--radius);
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-retry:hover { background: var(--feu-sombre); border-color: var(--feu-sombre); }
+
+.btn-scores {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--gris-bord);
+  color: var(--sub);
+  border-radius: var(--radius);
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-scores:hover { border-color: var(--sub); color: var(--blanc); background: var(--gris-card); }
+
+/* ═══ ÉCRAN CLASSEMENT ═══ */
+#screen-leaderboard { display: none; min-height: 100vh; padding: 0; }
+
+.lb-header {
+  background: var(--gris-card);
+  border-bottom: 1px solid var(--gris-bord);
+  padding: 28px 24px 20px;
+  text-align: center;
+}
+
+.lb-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.lb-title span { color: var(--or); }
+.lb-sub { font-size: 13px; color: var(--sub); }
+
+.rev-tab {
+  background: transparent;
+  border: 1px solid var(--gris-bord);
+  color: var(--sub);
+  border-radius: var(--radius);
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .12s;
+}
+.rev-tab:hover { border-color: var(--sub); color: var(--blanc); }
+.rev-tab.active { background: var(--feu); border-color: var(--feu); color: white; }
+
+.acro-item {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.acro-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  color: #9AC8EB;
+  background: rgba(154,200,235,0.1);
+  border-radius: 6px;
+  padding: 5px 10px;
+  flex-shrink: 0;
+  min-width: 64px;
+  text-align: center;
+}
+
+.acro-def {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--blanc);
+}
+
+.acro-group { margin-bottom: 24px; }
+
+.acro-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blanc);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gris-bord);
+}
+
+.stats-card {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 8px;
+}
+
+.lb-body {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 20px 100px;
+}
+
+.lb-empty {
+  text-align: center;
+  color: var(--sub);
+  padding: 60px 0;
+  font-size: 14px;
+}
+
+.lb-item {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all .12s;
+}
+
+.lb-item.top1 { border-color: #FFD700; background: rgba(255,215,0,0.05); }
+.lb-item.top2 { border-color: #C0C0C0; background: rgba(192,192,192,0.03); }
+.lb-item.top3 { border-color: #CD7F32; background: rgba(205,127,50,0.03); }
+
+.lb-rank {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  background: var(--gris-bord);
+  color: var(--sub);
+}
+
+.lb-item.top1 .lb-rank { background: #FFD700; color: #1a0a00; font-size: 17px; }
+.lb-item.top2 .lb-rank { background: #C0C0C0; color: #1a1a1a; }
+.lb-item.top3 .lb-rank { background: #CD7F32; color: white; }
+
+.lb-pseudo {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+  color: var(--blanc);
+}
+
+.lb-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blanc);
+}
+
+.lb-pct {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+  text-align: right;
+}
+
+.lb-date { font-size: 11px; color: var(--gris-bord); margin-top: 2px; }
+
+.lb-back {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--gris-bg);
+  border-top: 1px solid var(--gris-bord);
+  padding: 14px 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.btn-back {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--gris-bord);
+  color: var(--sub);
+  border-radius: var(--radius);
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .12s;
+}
+.btn-back:hover { border-color: var(--sub); color: var(--blanc); background: var(--gris-card); }
+
+/* ═══ UTILS ═══ */
+.hidden { display: none !important; }
+
+/* ═══ SÉLECTION QCM ═══ */
+#screen-select-qcm { display: none; min-height: 100vh; padding: 0; }
+
+.qcm-card {
+  background: var(--gris-card);
+  border: 1px solid var(--gris-bord);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all .12s;
+}
+.qcm-card:hover { border-color: var(--bleu); background: rgba(29,78,216,0.05); }
+
+.qcm-card-num {
+  width: 40px; height: 40px;
+  border-radius: var(--radius);
+  background: var(--bleu);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.qcm-card-info { flex: 1; }
+.qcm-card-title { font-size: 15px; font-weight: 600; color: var(--blanc); margin-bottom: 2px; }
+.qcm-card-sub { font-size: 12px; color: var(--sub); }
+.qcm-card-arrow { color: var(--sub); font-size: 18px; }
+
+/* ═══ TIMER ═══ */
+.timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.timer-circle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--gris-card);
+  border: 2px solid var(--gris-bord);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--sub);
+  flex-shrink: 0;
+  transition: border-color .3s, color .3s;
+}
+
+.timer-circle.safe { border-color: var(--vert); color: var(--vert); }
+.timer-circle.warning { border-color: var(--or); color: var(--or); }
+.timer-circle.danger { border-color: var(--feu); color: var(--feu); animation: pulse 0.6s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ ACCUEIL ══════ -->
+<div id="screen-home">
+  <div class="home-badge">Formation Professionnelle</div>
+  <h1 class="home-title">QCM <span>SSIAP 1</span></h1>
+  <p class="home-sub">Sécurité Incendie & Assistance à Personnes</p>
+
+  <div class="home-stats">
+    <div class="home-stat">
+      <div class="num" id="total-questions-count">0</div>
+      <div class="lbl">Questions</div>
+    </div>
+    <div class="home-stat">
+      <div class="num" id="total-qcm-count">0</div>
+      <div class="lbl">QCM dispo</div>
+    </div>
+    <div class="home-stat">
+      <div class="num">📖</div>
+      <div class="lbl">+ Révision</div>
+    </div>
+  </div>
+
+  <button class="btn-start" id="btn-start-chrono">⏱️ Mode Examen (60sec)</button>
+  <p style="font-size:12px;color:var(--sub);margin-top:6px;margin-bottom:0;" id="exam-best-score">30 questions tirées au hasard parmi toutes les questions</p>
+
+  <button class="btn-start" id="btn-start-training" style="background:var(--bleu);border-color:var(--bleu);margin-top:18px;">📚 Entraînement par QCM</button>
+  <p style="font-size:12px;color:var(--sub);margin-top:6px;margin-bottom:0;">Toutes les questions uniques, réparties en QCM fixes</p>
+
+  <button class="btn-leaderboard" onclick="showRevision()">📖 Mode Révision</button>
+</div>
+
+<!-- ══════ SÉLECTION QCM ENTRAÎNEMENT ══════ -->
+<div id="screen-select-qcm">
+  <div class="lb-header">
+    <div class="lb-title">📚 Mode <span>Entraînement</span></div>
+    <div class="lb-sub">Choisis un QCM — questions fixes, sans chrono</div>
+  </div>
+  <div class="lb-body" id="qcm-select-body"></div>
+  <div class="lb-back">
+    <button class="btn-back" onclick="showHome()">← Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- ══════ QCM ══════ -->
+<div id="screen-quiz">
+  <div class="quiz-header">
+    <div class="timer-wrap hidden" id="timer-wrap">
+      <div class="timer-circle" id="timer-circle">60</div>
+    </div>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <span class="quiz-counter" id="quiz-counter">1 / 30</span>
+  </div>
+
+  <div class="quiz-body">
+    <div class="question-num" id="q-num">Question 1</div>
+    <div class="question-text" id="q-text"></div>
+    <div class="question-hint" id="q-hint"></div>
+    <div class="options-list" id="options-list"></div>
+  </div>
+
+  <div class="quiz-nav">
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Suivant →</button>
+    <button class="btn-finish hidden" id="btn-finish" onclick="finishQuiz()">✓ Terminer</button>
+  </div>
+</div>
+
+<!-- ══════ RÉSULTATS ══════ -->
+<div id="screen-results">
+  <div class="results-header">
+    <div class="score-circle">
+      <div class="score-num" id="res-score">—</div>
+      <div class="score-denom" id="res-denom">/ 30</div>
+    </div>
+    <div class="score-pct" id="res-pct">—</div>
+    <div class="score-msg" id="res-msg">—</div>
+  </div>
+
+  <div class="results-body">
+    <div id="corrections-list"></div>
+  </div>
+
+  <div class="results-nav">
+    <button class="btn-retry" onclick="retryQuiz()">🔄 Nouveau QCM</button>
+    <button class="btn-scores" onclick="showHome()">🏠 Menu principal</button>
+  </div>
+</div>
+
+<!-- ══════ RÉVISION ══════ -->
+<div id="screen-leaderboard">
+  <div class="lb-header">
+    <div class="lb-title">📖 Mode <span>Révision</span></div>
+    <div class="lb-sub">Toutes les questions et leurs corrections — 229 questions</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;">
+      <button class="rev-tab active" id="tab-questions" onclick="switchRevisionTab('questions')">📋 Questions</button>
+      <button class="rev-tab" id="tab-acronymes" onclick="switchRevisionTab('acronymes')">🔤 Acronymes</button>
+    </div>
+  </div>
+  <div class="lb-body" id="lb-body"></div>
+  <div class="lb-back">
+    <button class="btn-back" onclick="showHome()">← Retour à l'accueil</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// ACRONYMES (Glossaire)
+// ══════════════════════════════════════
+const ACRONYMES = [
+  {cat:"🔔 Système de Sécurité Incendie (SSI / SMSI)",items:[
+    {a:"SSI",d:"Système de Sécurité Incendie"},
+    {a:"SMSI",d:"Système de Mise en Sécurité Incendie"},
+    {a:"CMSI",d:"Centralisateur de Mise en Sécurité Incendie"},
+    {a:"SDI",d:"Système de Détection Incendie"},
+    {a:"ECS",d:"Équipement de Contrôle et de Signalisation"},
+    {a:"EA",d:"Équipement d'Alarme"},
+    {a:"UGA",d:"Unité de Gestion des Alarmes"},
+    {a:"UCMC",d:"Unité de Commande Manuelle Centralisée"},
+    {a:"DCM",d:"Dispositif de Commande Manuelle"},
+    {a:"DCMR",d:"Dispositif de Commandes Manuelles Regroupées"},
+    {a:"DAS",d:"Dispositif Actionné de Sécurité"},
+    {a:"DAI",d:"Détection Automatique d'Incendie"},
+    {a:"DS",d:"Diffuseur Sonore"},
+    {a:"DM",d:"Déclencheur Manuel"},
+    {a:"UAE",d:"Unité d'Aide à l'Exploitation"},
+    {a:"UGCIS",d:"Unité de Gestion Centralisée des Issues de Secours"},
+    {a:"TS",d:"Tableau de Signalisation"},
+    {a:"US",d:"Unité de Signalisation"},
+    {a:"UP",d:"Unité de Passage"},
+    {a:"ZA",d:"Zone de Diffusion d'Alarme"},
+    {a:"ZD",d:"Zone de Détection"},
+    {a:"ZS",d:"Zone de Mise en Sécurité"}
+  ]},
+  {cat:"🏢 Bâtiment & Classification",items:[
+    {a:"ERP",d:"Établissement Recevant du Public"},
+    {a:"IGH",d:"Immeuble de Grande Hauteur"},
+    {a:"CHC",d:"Circulation Horizontale Commune"},
+    {a:"CCH",d:"Code de la Construction et de l'Habitation"},
+    {a:"CSTB",d:"Centre Scientifique et Technique du Bâtiment"},
+    {a:"AES",d:"Alimentation Électrique de Sécurité"},
+    {a:"TGBT",d:"Tableau Général Basse Tension"}
+  ]},
+  {cat:"🧯 Moyens de secours & extinction",items:[
+    {a:"RIA",d:"Robinet d'Incendie Armé"},
+    {a:"BAES",d:"Bloc Autonome d'Éclairage de Sécurité"},
+    {a:"AFFF",d:"Agent Formant Film Flottant"},
+    {a:"PF",d:"Pare Flamme"}
+  ]},
+  {cat:"📋 Organismes & personnel",items:[
+    {a:"SDIS",d:"Service Départemental d'Incendie et de Secours"},
+    {a:"SSIAP",d:"Service de sécurité Incendie et d'Assistance à Personne"},
+    {a:"SST",d:"Sauveteur Secouriste du Travail"},
+    {a:"DDSC",d:"Direction de la Défense et de la Sécurité Civile"}
+  ]}
+];
+
+// ══════════════════════════════════════
+// BANQUE DE QUESTIONS
+// ══════════════════════════════════════
+const QUESTIONS = [
+  {q:"Quels sont les éléments qui constituent le triangle du feu ? ",opts:["Le gaz carbonique","Le comburant","Le combustible","L'énergie d'activation ","La poudre","L'eau avec additif","Aucune des réponses précédentes "],ans:[1,2,3]},
+  {q:"Parmi ces propositions, indiquez celle(s) considérée(s) comme étant un comburant ?",opts:["Le propane","Les flammes","L'huile hydraulique","L'oxygène","L'essence","Aucune des réponses précédentes "],ans:[3]},
+  {q:"Le classement M1 correspond  à :",opts:["La résistance au feu d'une porte","Le potentiel d'extinction d'un extincteur","La réaction au feu d'un matériau","La manœuvre mensuelle obligatoire","Aucune des réponses précédentes "],ans:[2]},
+  {q:"Le classement M5 correspond  à :",opts:["Incombustible","Inimflammable","Difficilement inflammable","Moyennement inflammable","Facilement inflammable","Aucune des réponses précédentes "],ans:[5]},
+  {q:"Quels sont les agents d'extinction contenus dans les extincteurs portatifs ? ",opts:["L'eau","Le CO2","Le halon","L'azote","La poudre","Aucune des réponses précédentes"],ans:[0,1,4]},
+  {q:"Quels sont les modes d'action des agents extincteurs ?",opts:["L'étouffement","Le refroidissement","La conduction","L'inhibition","Le réchauffement","Aucune des réponses précédentes "],ans:[0,1,3]},
+  {q:"Quels sont les modes de propagation d'un incendie ?",opts:["Le rayonnement","Les projections","La conviction","La conduction","La fragmentation","La convection","Aucune des réponses précédentes "],ans:[0,1,3,5]},
+  {q:"Quels combustibles forment des braises au cours de leur combustion ?",opts:["Les liquides","Les solides","Les gaz","Les fumées","Aucune des réponses précédentes "],ans:[1]},
+  {q:"Quels sont, parmi les propositions suivantes, les éléments qui appartiennent à la classe de feu D ?",opts:["Le bois","L'aluminium","Le butane","Le sodium","Aucune des réponses précédentes "],ans:[1,3]},
+  {q:"Quels sont, parmi les propositions suivantes, les éléments qui appartiennent à la classe de feu B ?",opts:["L'huile moteur","L'alcool","La paille","Certains plastiques","L'oxygène","Aucune des réponses précédentes "],ans:[0,1,3]},
+  {q:"Pour éteindre un feu dans une armoire électrique, l'agent extincteur le plus efficace est ?",opts:["L'eau","L'eau avec additif","Le carbone","L'azote","Le dioxyde de carbone","Le sable","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Un classement de réaction au feu est demandé pour :",opts:["Un revetement mural","Un rétroprojecteur","Un revêtement de sol","Un gros mobilier","Aucune des réponses précédentes "],ans:[0,2,3]},
+  {q:"Outre la toxicité, les fumées sont susceptibles de provoquer :",opts:["L'étouffement du feu","Un effet de panique pour les personnes","Une diminution de la visibilité pour les personnes en cas d'évacuation","Aucune réponse précédente"],ans:[1,2]},
+  {q:"La réaction au feu d'un matériau peut être notée :",opts:["SF","A1","CF","M0","M2","Aucune des réponses précédentes "],ans:[1,3,4]},
+  {q:"La combustion est une réaction :",opts:["Exothermocimétrique","Exothermique","Oxydable","Exothérique","Extra-thermique","Aucune des réponses précédentes "],ans:[1]},
+  {q:"Comment sont exprimées les durées de résistance au feu, dans les euroclasses ?",opts:["En secondes","En minutes","En heures","En heures et minutes","Aucune des réponses précédentes "],ans:[1]},
+  {q:"La résistance au feu s'applique :",opts:["Aux meubles","Aux sapins de noël","Aux objets","Aux éléments de construction","Aucune des réponses précédentes "],ans:[3]},
+  {q:"Un élément de construction qui résiste au feu peut être classé :",opts:["Coupe-feu","REI","Pare-feu","A.E.S.","Stable au feu","Aucune des réponses précédentes "],ans:[0,1,4]},
+  {q:"SF-PF-CF correspondent :",opts:["A la résistance au feu des éléments de construction","A la réaction au feu des matériaux de construction","Aux niveaux d'accés du S.S.I","Aux classements d'E.R.P","Aucune des réponses précédentes "],ans:[0]},
+  {q:"Un incendie peut être d'origine :",opts:["Alimentaire","Humaine","Naturelle","Electrique","Hydraulique","Aucune des réponses précédentes "],ans:[1,2,3]},
+  {q:"Quelle est la meilleure façon d'éteindre un feu sur une conduite de gaz ?",opts:["Arroser la flamme (eau+additif)","Fermer la vanne de barrage","Recouvrir la fuite avec de la poudre","Appeler les services Gaz de France","Refroidir avec du  CO2","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Quelles sont les différentes causes des incendies ?",opts:["Naturelles","Catastrophiques","Humaines","Techniques","Réelles","Aucune des réponses précédentes"],ans:[0,2,3]},
+  {q:"Quels sont les dangers des fumées ?",opts:["Elles engendrent des intoxications","Elles favorisent le phénomène de panique","Elles désorientent les personnes par manque de visibilité","Elles provoquent l'effondrement du bâtiment","Aucune des réponses précédentes"],ans:[0,1,2]},
+  {q:"Parmi ces propositions indiquez le (ou les) comburant(s) ?",opts:["Un combustible liquide appelé aussi carburant","Le gaz carbonique","La chaleur","L'oxygène de l'air ","La couche d'ozone","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Qu'est-ce que la conduction dans un feu ?",opts:["C'est la transmission de la chaleur par la masse même du matériau","C'est la transmission de la chaleur par l'intermédiaire de l'air","C'est la transmission de la chaleur par l'intermédiaire d'ondes électromagnétiques","C'est la transmission de la chaleur par l'intermédiaire de particules incandescentes","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Comment se propage la chaleur par rayonnement  ?",opts:["Par la masse du matériau","Par projection de particules incandescentes","Par déplacement de la fumée","Par mouvement des gaz chauds","Par l'intermédiaire d'ondes électromagnétiques","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Afin de déterminer les agents extincteurs à utiliser, comment classe-t-on les familles de combustibles  ?",opts:["En fonction de leur dangerosité","En fonction du type de combustion (lente, vive, spontanée)","En fonction de leurs points éclairs","En fonction de leurs états (solide, liquide, gaz)","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Qu'est-ce que la convection dans un feu ?",opts:["C'est la transmission de la chaleur par la masse même du matériau","C'est la transmission de la chaleur par l'intermédiaire de l'air","C'est la transmission de la chaleur par l'intermédiaire d'ondes électromagnétiques","C'est la transmission de la chaleur par l'intermédiaire de particules incandescentes","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Quel(s) danger(s) représente(nt) les fumées lors d'un incendie ?",opts:["Le risque d'intoxication","Aucun si les pompiers sont alertés","Le manque de visibilité pour évacuer","Le phénomène de panique","Le risque d'inondation ","Le déclenchement de la détection incendie","Aucune des réponses précédentes"],ans:[0,2,3]},
+  {q:"A quoi s'applique la résistance au feu ?",opts:["Aux matériaux utilisés pour l'ameublement","Aux éléments de construction","Aux revêtements de sol","Aux piliers","A la  quantité de chaleur dégagée","Aucune des réponses précédentes"],ans:[1,3]},
+  {q:"Le mode d'extinction d'un feu par étouffement consiste à :",opts:["Faire baisser la température","Se rapprocher très près des flammes","Disperser le combustible","Empêcher l'apport d'air","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Pour qu'un feu soit inhibé, il faut ?",opts:["Disperser le combustible","Refroidir le combustible","Arroser les flammes","Utiliser un RIA ","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Que comprend l'éclairage de sécurité?",opts:["L'éclairage de remplacement et l'éclairage normal","L'éclairage de sécurité et l'éclairage d'ambiance","L'éclairage d'évacuation et l'éclairage de remplacement","L'éclairage d'ambiance et d'anti-panique","L'éclairage d'évacuation et l'éclairage d'ambiance ou d'anti-panique","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Dans un ERP, quelle doit être la durée minimum de fonctionnement  d'un B.A.E.S ?",opts:["30 minutes","1 heure","2 heures","En fonction de la catégorie de l'E.R.P","En fonction du type d'E.R.P","Aucune des réponses précédentes"],ans:[1]},
+  {q:"L'éclairage de sécurité comprend l'éclairage :",opts:["D'évacuation","Normal","De remplacement","Anti-panique","D'incendie","Public","Aucune des réponses précédentes"],ans:[0,3]},
+  {q:"Sur une porte coupe-feu que puis-je trouver comme indication :",opts:["Porte coupe-feu à ouverture automatique","Porte coupe-feu à maintenir ouverte","Porte coupe-feu à maintenir fermée","Porte coupe-feu - Ne mettez pas d'obstacle à la fermeture","Aucune des réponses précédentes"],ans:[2,3]},
+  {q:"Le désenfumage a pour but de :",opts:["Faciliter l'évacuation du public","Faciliter l'interdiction de fumer","Faciliter l'intervention des secours","Refroidir les locaux","Aucune des réponses précédentes"],ans:[0,2]},
+  {q:"Les méthodes de désenfumage d'un ERP peuvent-être :",opts:["Naturel/naturel","Mécanique/dynamique","Naturel/mécanique","Naturel/statique","Mécanique/mécanique","Aucune des réponses précédentes"],ans:[0,2,4]},
+  {q:"En ERP, donnez les principales régles pour le revêtement des escaliers encloisonnés ?",opts:["M1 pour les murs","M2 pour le sol","M3 pour le plafond","M4 pour le sol","M1 pour le plafond","M3 pour le sol","Aucune des réponses précédentes"],ans:[0,4,5]},
+  {q:"Quelles sont les principes généraux de sécurité en ERP ?",opts:["Assurer uniquement la sauvegarde des biens","Permettre une évacuation rapide et sûre des occupants","Gérer le sinistre à la place des secours extérieurs","Limiter la propagation du feu","Faciliter l'intervention des secours","Aucune des réponses précédentes"],ans:[1,3,4]},
+  {q:"Dans un ERP, un escalier encloisonné posséde un désenfumage :",opts:["Mécanique","Naturel","Automatique","Volumétrique","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Quelle est l'utilité des baies accessibles ?",opts:["Elles permettent l'intervention des équipes de sécurité","Elles permettent l'intervention des services de secours","Elles permettent l'évacuation normale du public","Elles facilitent le nettoyage","Elles permettent la ventilation","Aucune des réponses précédentes"],ans:[1]},
+  {q:"En ERP, où peut-on trouver le dispositif de commande manuelle du désenfumage naturel d'un escalier encloisonné ?",opts:["Au P.C Sécurité","En bas de l'escalier","Dans les circulations horizontales communes","A tous les niveaux","Aucune des réponses précédentes"],ans:[1]},
+  {q:"En E.R.P les locaux sont répartis en locaux à risques :",opts:["Normaux","Courants","Moyens","Importants","Dangereux","Aucune des réponses précédentes"],ans:[1,2,3]},
+  {q:"Comment s'appelle la voie permettant aux véhicules de secours d'accéder au bâtiment ?",opts:["Voie principale","Voie secondaire","Voie intérieure","Voie lactée","Voie engins","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Quelle est la largeur d'une circulation d'une Unité de Passage (UP) ?",opts:["0,6 m","0,9 m","1,20 m","1,40 m","1,80 m","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Quelle est la largeur d'une circulation de deux Unités de Passage (UP) ?",opts:["0,6 m","0,9 m","1,20 m","1,40 m","1,80 m","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quelle est la largeur type de l'Unité de Passage (UP) ?",opts:["0,6 m","0,9 m","1,20 m","1,40 m","1,80 m","Aucune des réponses précédentes"],ans:[0]},
+  {q:"On trouve des dégagements :",opts:["Elémentaires","Accessoires","Supplémentaires","Complémentaires","Normaux","Sédentaires","Aucune des réponses précédentes"],ans:[1,2,4]},
+  {q:"Quelles sont les différentes conceptions de distribution intérieure des locaux dans les E.R.P ?",opts:["Cloisonnement traditionnel","Cloisonnement moderne","Compartiment","Secteurs","Aucune des réponses précédentes"],ans:[0,2,3]},
+  {q:"Un espace libre est un espace permettant :",opts:["Aux véhicules du public de stationner librement","Au public d'accéder librement à l'ERP","Aux pompiers d'accéder à l'établissement","Aux véhicules de livraisons de stationner librement","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Un escalier encloisonné est un escalier :",opts:["Protégé","A l'air libre","Mis à l'abri des fumées","Désenfumé","Monumental","Aucune des réponses précédentes"],ans:[0,2,3]},
+  {q:"En régle générale, un ERP est considéré comme isolé s'il est situé à une distance minimum de :",opts:["1 mètre du tiers","2 mètres du tiers","3 mètres du tiers","8 mètres du tiers","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quel  règlement de sécurité incendie est applicable aux E.R.P. du 1er groupe ?",opts:["L'arrêté du 08 mai 1968 modifié","L'arrêté du 18 octobre 1977 modifié","L'arrêté du 25 juin 1980 modifié","L'arrêté du 02 mai 2005 modifié","L'arrêté du 23 août 2008 modifié","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Un exutoire de fumée est :",opts:["Un volume fermé servant au passage d'un fluide déterminé","Un volume situé en sous face d'un plancher haut","Un dispositif d'évacuation des fumées situé en toiture","Un dispositif d'évacuation des fumées situé en façade","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Une gaine est :",opts:["Un volume fermé servant au passage d'un fluide déterminé","Un volume fermé généralement accessible et renfermant un ou plusieurs conduits","Un dispositif d'évacuation des fumées situé en façade","Un dispositif d'accès mobile fermé en position normale","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Un conduit est :",opts:["Un volume fermé servant au passage d'un fluide déterminé","Un volume fermé généralement accessible et renfermant un ou plusieurs conduits","Un dispositif d'évacuation des fumées situé en façade","Un dispositif d'accès mobile fermé en position normale","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Un clapet coupe-feu est :",opts:["Un volume fermé servant au passage d'un fluide déterminé","Un volume fermé généralement accessible et renfermant un ou plusieurs conduits","Un dispositif actionné de sécurité destiné au compartimentage","Un dispositif d'évacuation des fumées situé en toiture","Aucune des réponses précédentes"],ans:[2]},
+  {q:"En ERP, un local poubelle est un local classé :",opts:["A risques courants","A risques faibles","A risques particuliers","A risques ciblés","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Un dégagement peut être :",opts:["Une porte","Un escalier","Une sortie","Une circulation horizontale","Aucune des réponses précédentes"],ans:[0,1,2,3]},
+  {q:"En E.R.P, qui peut actionner l'ouverture de l'exutoire de désenfumage d'un escalier protégé",opts:["Le chef d'établissement","Le SSIAP 1","Le SSIAP 2","Les services de secours","Un témoin","Aucune des réponses précédentes"],ans:[0,1,2,3,4]},
+  {q:"Une cafétéria est classée en type :",opts:["L","M","N","O","P","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Les ERP sont classés par catégorie en fonction :",opts:["Du nombre maximum de personnes admises","Du nombre d'étages","Du nombre de locaux","Du nombre de sorties","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Les E.R.P sont classés en fonction :",opts:["De la nature du bâtiment et du risque maximal admissible","De la nature du bâtiment et du risque minimal admissible","De la nature de l'activité et de l'effectif maximal admissible","De la nature de l'activité et de l'effectif minimal admissible","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Parmi les établissements suivants, lesquels sont des ERP ?",opts:["Un train de voyageur","Un parc d'exposition","Une salle de concert","Un dépôt de gaz","Une menuiserie","Aucune des réponses précédentes"],ans:[1,2]},
+  {q:"Quel établissement suivant est classé en type OA ?",opts:["Un hôtel habité","Un hôtel d'altitude","Une habitation occupée","Un organisme agréé","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Une maison d'accueil pour handicapés pouvant recevoir 308 personnes est classée :",opts:["Type J","Type U","Type R","2ème catégorie","3ème catégorie","4ème catégorie","Aucune des réponses précédentes"],ans:[0,4]},
+  {q:"Un cinéma pouvant recevoir 701 personnes est classé :",opts:["Type L","Type M","Type N","1ère catégorie","2ème catégorie","3ème catégorie","Aucune des réponses précédentes"],ans:[0,4]},
+  {q:"Qu'est ce qu'un établissement de type PA",opts:["Un parc automobile","Un stand de tir","Un centre de formation professionnel pour adultes","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quel établissement suivant est classé en type T ?",opts:["Un musée","Un immeuble de bureaux","Un établissement d'enseignement technique","Un parc d'exposition","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quel établissement suivant est classé en type EF ?",opts:["Un établissement ferroviaire","Un établissement flottant","Un établissement fermé","Un établissement familial","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Pour être classé IGH, l'immeuble doit obligatoirement recevoir du public",opts:["Oui","Non","Cela dépend de la commission de sécurité compétente","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Qu'est-ce qu'un GH U ?",opts:["Un IGH à usage d'habitation","Un IGH  à usage de bureaux","Un IGH à usage mixte","Un IGH à usage d'archives","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Qu'est-ce qu'un GH S ?",opts:["Un IGH à usage mixte","Un IGH d'enseignement","Un IGH d'habitation","Un IGH d'archives","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Qu'est-ce qu'un GH A ?",opts:["Un IGH d'habitation","Un IGH de bureaux","Un IGH hôtelier","Un IGH hospitalier","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Est considéré comme IGH, tout bâtiment dont le plancher bas du dernier niveau est situé à plus de :",opts:["50 mètres pour les immeuble à usage d'habitation","28 mètres pour les immeubles ne relevant pas de l'habitation","28 mètres pour les immeubles à usage d'habitation","Aucune des réponses précédentes"],ans:[0,1]},
+  {q:"Un IGH à usage sanitaire est classé ?",opts:["GH A","GH W","GH U","GH S","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Un immeuble à usage de bureau dont le plancher bas du dernier niveau est situé à 18 métres de hauteur sera classé en :",opts:["GH U","GH W1","GH W2","GH Z","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Le classement d'un bâtiment en immeuble de grande hauteur est déterminé d'après :",opts:["La catégorie de l'établissement","La surface accessible au public","La hauteur du plancher bas du dernier niveau","La commission de sécurité compétente","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Les IGH à usage exclusif de bureaux sont classés de la façon suivante :",opts:["GHZ","GHR","GHW1 ","GHW2 ","Aucune des réponses précédentes"],ans:[2,3]},
+  {q:"Pour qu'il soit classé \"immeuble de très grande hauteur\", la hauteur du dernier niveau accessible du bâtiment doit être supérieure à :",opts:["28 m","50 m","100 m","200 m","Ce classement est défini uniquement par la commission de sécurité compétente","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Un compartiment en IGH doit respecter les caractéristiques suivantes :",opts:["Longueur 75 m maxi ","Longueur 60 m maxi ","Surface 2500 m2 maxi","Surface 2000 m2 maxi","Aucune des réponses précédentes"],ans:[0,2]},
+  {q:"En IGH, chaque compartiment doit avoir un degré d'isolement :",opts:["Pare-flammes 2h00 ou RE 120","Coupe-feu 1h00 ou REI 60","Pare-flammes 1h00 ou RE 60","Coupe-feu 2h00 ou REI 120","Aucune des réponses précédentes"],ans:[3]},
+  {q:"En régle générale, dans un IGH, un compartiment doit comporter au moins :",opts:["1 escalier protégé","2 escaliers protégés","3 escaliers protégés","Le nombre d'escalier dépend de la commission de sécurité compétente","Autant d'escaliers que d'ascenseurs","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Où trouve-t-on les ouvrants de désenfumage de secours dans les IGH ?",opts:["Dans chaque local","Sur les façades ","A chaque niveau dans les sas","A chaque niveau dans les escaliers","En toiture","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Combien de solutions de désenfumage sont expliquées dans le règlement de sécurité relatif aux IGH ?",opts:["1 solution","2 solutions","4 solutions","5 solutions","Aucune des réponses précédentes"],ans:[1]},
+  {q:"En I.G.H, où trouve-t-on le dispositif de commande de désenfumage de secours des escaliers  ?",opts:["Près des moteurs de désenfumage","Dans les circulations horizontales communes","Au P.C.S","Il n'y en a pas","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Quel est le moyen d'alerte externe en G.H.U. ?",opts:["Un téléphone portable","Un téléphone urbain ","Une ligne directe","Un poste portatif","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Quelle est la distance du volume de protection autour d'un IGH ?",opts:["5 mètres","8 mètres","10 mètres","Cela dépend de la hauteur de l'immeuble","Aucune des réponses précédentes"],ans:[1]},
+  {q:"En I.G.H, quelles fonctions comporte la mise en sécurité ? ",opts:["Alerte des secours publics","Rappel des ascenseurs prioritaires","Compartimentage","Désenfumage","Aucune des réponses précédentes"],ans:[2,3]},
+  {q:"Où sont implantées les colonnes sèches dans un I.G.H ?",opts:["Dans les locaux communs","Dans les circulations horizontales communes ","Dans les escaliers de secours","Dans les dispositifs d'intercommunication desservant les escaliers","Aucune des réponses précédentes"],ans:[3]},
+  {q:"La stabilité au feu d'un I.G.H est, au minimum de :",opts:["1 heure","2 heures","4 heures","6 heures","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Dans les IGH comment est assurée la communication entre un compartiment et un escalier ?",opts:["Par un dispositif d'ouverture asservi à la D.A.I.","Par un dispositif d'ouverture automatique","Par un dispositif d'intercommunication","par un  dispositif de contrôle d'accès","Aucune des réponses précédentes"],ans:[2]},
+  {q:"A partir de quelle hauteur un I.G.H doit il être équipé de colonnes humides ? ",opts:["plus de 18 mètres","plus de 28 mètres","plus de 50 mètres","Tout le temps","Suivant décision de la C.C.D.S.A","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Dans un I.G.H, l'alerte exterieure consiste à :",opts:["Demander l'intervention du service de sécurité ","Demander l'intervention des services publics de secours","Attirer l'attention de sa hiérarchie","Prévenir les occupants d'un compartiment d'évacuer","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Dans un I.G.H, l'alerte interne consiste à :",opts:["Demander l'intervention du service de sécurité ","Demander l'intervention des services publics de secours","Attirer l'attention de sa hiérarchie","Prévenir les occupants d'un compartiment d'évacuer","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Quelle doit être, en I.G.H, l'autonomie d'un groupe moteur thermique générateur ?",opts:["6 heures","12 heures","24 heures","36 heures","Pendant toute la durée de la coupure","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quelle inscription peut-on  lire sur les portes des dispositifs d'intercommunication desservant les escaliers des IGH ?",opts:["Porte coupe-feu à fermeture automatique","Porte coupe-feu à maintenir ouverte","Porte coupe-feu à maintenir fermée","Porte coupe-feu ","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Quel est le principe fondamental de sécurité en IGH ?",opts:["L'évacuation générale","Le désenfumage","L'extinction automatique","Le compartimentage","Aucune des réponses précédentes"],ans:[3]},
+  {q:"En IGH, la sensibilisation d'un D.A.I dans une circulation horizontale commune entraine :",opts:["L'évacuation du compartiment sinistré et des compartiments adjacents","L'évacuation générale du bâtiment","L'évacuation du compartiment sinistré","Uniquement l'alarme restreinte au P.C.S.","Aucune des réponses précédentes"],ans:[2]},
+  {q:"En IGH, que se passe t-il lorsque un D.A.I est sensibilisé dans une circulation horizontale commune  ?",opts:["Il ne se passe rien","Diffusion d'un message pré enregistré","Diffusion de l'alarme générale sonore dans tout le bâtiment","Diffusion de l'alarme générale sonore dans le compartiment sinistré","Aucune réponse précédente"],ans:[3]},
+  {q:"En IGH, des fumées envahissent tout un compartiment. Dans un premier temps, vous devez faire évacuer :",opts:["L'ensemble de l'IGH","Uniquement le compartiment sinistré","Le compartiment sinistré et l'étage supérieur","Le compartiment sinistré, le niveau supérieur et les 2 niveaux inférieurs","Aucune des réponse précédentes."],ans:[1]},
+  {q:"Quel est le règlement de sécurité incendie applicable aux I.G.H ?",opts:["L'arrêté du 08 mai 1968 modifié","L'arrêté du 19 octobre 1955 modifié","L'arrêté du 25 juin 1980 modifié","L'arrêté du 06 octobre 1962 modifié","L'arrêté du 30 décembre 2011","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Dans les IGH comment est assurée la communication entre deux compartiments sur un même niveau ?",opts:["Par un dispositif d'ouverture asservi à la D.A.I.","Par un dispositif d'ouverture automatique","Par un dispositif d'intercommunication mis en surpression","Par un  dispositif de contrôle d'accès","Aucune des réponses précédentes"],ans:[2]},
+  {q:"A quelle distance maximun un IGH doit-il être implanté d'un centre de secours ?",opts:["500 m","1000 m","2000 m","3000 m","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Un poste central de sécurité est obligatoire en IGH ?",opts:["En fonction de l'activité principale","Dans tous les cas","Suivant l'avis de la commission de sécurité compétente","Suivant la volonté de l'exploitant","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Dans un ITGH, un système d'extinction automatique à eau de type sprinkleur est :",opts:["Obligatoire et doit couvrir l'ensemble de l'immeuble","Obligatoire et doit couvrir uniquement les locaux à risques","Facultatif mais conseillé par les assurances","Facultatif mais conseillé par la commission centrale de sécurité","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Afin d'empêcher les accidents de personnes, quels sont les dispositifs de protection équipant les ascenseurs ?",opts:["Réducteur de vitesse","Système \"parachute\"","Système E.S.P.","Système A.B.S.","Porte palière avec sécurité anti-pincement","Aucune des réponses précédentes"],ans:[0,1,4]},
+  {q:"Quelle est la caractéristique minimale de la source A  d'une installation fixe d'extinction automatique à eau ?",opts:["Réserve d'eau d'une demi heure","Réserve d'eau d'une heure","Réserve d'eau d'une heure et demie","Source d'eau potable","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Un poste sprinkleur peut surveiller jusqu'à :",opts:["99 têtes","500 têtes","1000 têtes","10 000 têtes","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Pour un B.A.E.S équipé du système SATI, un voyant jaune signifie :",opts:["Bloc en bon état","Défaut","En cours de charge","Défaut de position d'attente","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Le contrôle visuel des B.A.E.S doit se faire chaque  ?",opts:["Jour","Semaine","Mois","Semestre","Année","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Que signifie le terme \"B.A.E.S.\" ?",opts:["Un bloc autonome d'éclairage de sécurité","Un bloc d'alarme et de secours","Un boîtier autonome d'éclairage de secours","Une borne d'appel entre les services","Un boîtier d'alimentation électrique de sécurité","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Quelle est la caractéristique minimale de la source B  d'une installation fixe d'extinction automatique à eau ?",opts:["Réserve d'eau d'une demi heure","Réserve d'eau d'une heure","Source d'eau dite inépuisable","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Quels équipements de sécurité peut-on trouver dans une cabine d'ascenseur ?",opts:["Un R.I.A","Une sonnerie d'appel","Une trousse de 1er secours","Un éclairage de sécurité","Un cendrier","Aucune des réponses précédentes "],ans:[1,3]},
+  {q:"Quelles vannes d'un poste de contrôle \"SPRINKLEUR\" sont normalement fermées ?",opts:["La vanne d'alimentation et la vanne de vidange","La vanne d'alimentation et la vanne de cloche","La vanne de vidange et la vanne d'essai","La vanne d'essai et la vanne de cloche","Aucune  des vannes","Aucune des réponses précédentes "],ans:[2]},
+  {q:"Quels sont les différents types d'ascenseurs que l'on peut trouver dans un établissement ?",opts:["Les ascenseurs à traction électrique","Les ascenseurs à moteur thermique","Les ascenseurs à force magnétique","les ascenseurs dits \"hydrauliques\"","Aucune des réponses précédentes "],ans:[0,3]},
+  {q:"Quels sont les dispositifs pouvant constituer une A.E.S ?",opts:["Un groupe électrogène","Des batteries d'accumulateurs","Le réseau électrique de distribution publique","Un onduleur","Aucune des réponses précédentes "],ans:[0,1]},
+  {q:"En ERP les batteries d'accumulateurs doivent être capables de secourir : ",opts:["Le désenfumage","Les ascenseurs","Les systèmes d'alarme et d'alerte","Les escaliers mécaniques","Aucune des réponses précédentes "],ans:[2]},
+  {q:"Quels sont les différents types d'éclairage susceptibles d'exister dans un E.R.P",opts:["Eclairage normal","Eclairage de confort","Eclairage de remplacement","Eclairage de sécurité","Aucune des réponses précédentes "],ans:[0,2,3]},
+  {q:"Quel est le rôle d'une Installation Fixe d'Extinction Automatique à Gaz ?",opts:["Extraire les fumées","Eteindre un incendie à un stade précoce de son développement","Maintenir une concentration d'agent extincteur pour éviter une ré inflammation","Evacuer au plus vite l'agent extincteur","Protéger des locaux","Aucune des réponses"],ans:[1,2,4]},
+  {q:"Quels sont les agents extincteurs rencontrés dans une Installation Fixe d'Extinction Automatique à Gaz",opts:["L'oxygène","Le dioxyde de carbone","Les gaz lourds","Les agents inhibiteurs","Les gaz inertes","Aucune des réponses"],ans:[1,3,4]},
+  {q:"Quelles sont les principales fonctions d'une Installation fixe d'extinction automatique à gaz ?",opts:["Détection","Oxydation","Emission de l'agent extincteur","Combustion","Temporisation","Stockage de l'agent extincteur","Aucune des réponses"],ans:[0,2,4,5]},
+  {q:"Le(s) quel(s) de ces équipements fait (font) partie d'une installation d'extinction automatique à eau ?",opts:["Des têtes d'extinction","Un réseau de canalisation","Un poteau d'incendie","Un groupe électrogène","Un poste de contrôle","Un manomètre enregistreur","Aucune des réponses précédentes "],ans:[0,1,4,5]},
+  {q:"La couleur rouge de l'ampoule d'une tête d'extinction correspond à une température de rupture de :",opts:["57 C°","68 C°","79 C°","90 C°","Aucune des réponses précédentes"],ans:[1]},
+  {q:"L'accés au TGBT est :",opts:["Réservé au public","Réservé au public si celui-ci est habilité H0B0","Interdit aux agents SSIAP","Réservé aux personnes qualifiées","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Qu'est-ce qu'un BAPI ?",opts:["Une borne aménagée pour l'incendie","Un balisage autonome particulier et indépendant","Bloc autonome portable d'intervention","Bloc autonome portable d'investigation","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Les dispositifs de coupure d'urgence électrique doivent :",opts:["Etre inacessibles au public","Etre accessibles au public","Faciles à atteindre par les services de secours","Inacessibles et autopilotés","Aucune des réponses précédentes"],ans:[0,2]},
+  {q:"L'autonomie d'une source de sécurité en ERP doit :",opts:["Etre suffisante pour alimenter la totalité des installations électriques","Etre suffisante pour alimenter la totalité des installations de sécurité pendant 1h00 minimum ","Etre suffisante pour alimenter la totalité des installations de remplacement pendant 06h00","Etre définie dans tous les cas par la commission de sécurité compétente","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Quel gaz est contenu dans la cartouche d'un extincteur à pression auxiliaire ?",opts:["De l'oxygène","Du protoxyde d'azote","Du dioxyde de carbone","Du monoxyde de carbone","Du butane","De l'air comprimé","Aucune des réponses précédentes "],ans:[2]},
+  {q:"Combien existe-t-il de principes de fonctionnement des extincteurs portatifs ?",opts:["1 principe.","2 principes.","3 principes.","4 principes.","Aucune des réponses précédentes."],ans:[1]},
+  {q:"Quelle est la fréquence réglementaire de vérification des extincteurs ? ",opts:["Trimestrielle.","Semestrielle.","Annuelle.","Biennale","Quinquennale.","Aucune des réponses précédentes."],ans:[2]},
+  {q:"Quels sont les éléments qui composent obligatoirement un R.I.A. ? ",opts:["Un robinet d'arrêt.","Une hache.","Un tuyau semi-rigide.","Un tuyau souple.","Aucune des réponses précédentes."],ans:[0,2]},
+  {q:"Que signifie le terme R.I.A. ?",opts:["Réserve d'Incendie Auxiliaire.","Robinet d'Intervention Armé.","Robinet d'Incendie Armé.","Robinet d'Incendie Auxiliaire.","Aucune des réponses précédentes."],ans:[2]},
+  {q:"Pour utiliser un extincteur à pression auxiliaire vous devez :",opts:["Le percuter.","Le coucher.","Le dégoupiller.","Appuyer sur la poignée de diffusion.","Vérifier que le diffuseur est bien en place.","Aucune des réponses précédentes"],ans:[0,2,3,4]},
+  {q:"Quelle est la distance d'attaque d'un extincteur portatif à poudre de 6 kilos ?",opts:["Moins d'un mètre.","1 à 2 mètres.","3 à 4 mètres.","5 à 6 mètres.","Plus de 6 mètres.","Aucune des réponses précédentes."],ans:[2]},
+  {q:"Quelle est la distance d'attaque d'un extincteur portatif à CO² de 2 kilos ?",opts:["Un mètre environ.","2 à 3 mètres.","3 à 4 mètres.","5 à 6 mètres.","Plus de 6 mètres.","Aucune des réponses précédentes."],ans:[0]},
+  {q:"Un extincteur CO2 est un extincteur à pression :",opts:["Permanente.","Auxiliaire","Variable.","Atmosphérique","Aucune des réponses précédentes."],ans:[0]},
+  {q:"Font partie des moyens de secours (au sens des articles MS) :",opts:["Les extincteurs","Le S.S.I","Les poteaux d'incendie","Le désenfumage","L'éclairage de sécurité","Aucune des réponses précédentes"],ans:[0,1,2]},
+  {q:"Font partie des moyens d'extinction :",opts:["Les extincteurs","Le S.S.I","Les poteaux d'incendie","Le désenfumage","L'éclairage de sécurité","aucune des réponses précédentes"],ans:[0,2]},
+  {q:"En E.R.P quelle doit-être la pression minimale d'un robinet d'incendie armé (RIA)",opts:["1 bar","2,5 bars au RIA le plus défavorisé","2,5 bars au RIA le plus favorisé","3 bars","Aucune des réponses précédentes "],ans:[1]},
+  {q:"Pour utiliser un extincteur à pression permanente vous devez :",opts:["Le percuter.","Le coucher.","Le dégoupiller.","Appuyer sur la poignée de diffusion.","Vérifier que le diffuseur est bien en place.","Aucune des réponses précédentes"],ans:[2,3,4]},
+  {q:"Quelle est l'autre appellation du moyen de secours dénommé \"colonne en charge\" ?",opts:["Colonne sèche","Colonne haute","Colonne humide","Colonne sous pression","Aucune des réponses précédentes "],ans:[2]},
+  {q:"Quelles sont les opérations de surveillance à réaliser sur une installation de RIA ?",opts:["Vérifier l'absence d'eau dans le tuyau du RIA","Contrôler le bon fonctionnement du robinet d’arrêt manuel ","S'assurer que le coffret dans lequel se trouve le RIA  est fermé à clé","S'assurer que le RIA est en eau","Aucune des réponses"],ans:[1,3]},
+  {q:"Quelles sont les opérations de surveillance à réaliser sur une colonne sèche ?",opts:["Vérifier la présence des bouchons à chaque niveau","Contrôler le bon fonctionnement de la robinetterie","S'assurer que le local dans lequel la colonne sèche se trouve est fermé à clé","S'assurer du libre accès des raccords d'alimentation","Aucune des réponses "],ans:[0,1,3]},
+  {q:"En IGH quelle doit-être la pression minimale d'un robinet d'incendie armé (RIA)",opts:["2,5 bars au RIA le plus défavorisé","2,5 bars au RIA le plus favorisé","4 bars au RIA le plus favorisé","4 bars au RIA le plus défavorisé","Aucune des réponses précédentes "],ans:[3]},
+  {q:"Combien de colonne sèche doit-il y avoir en IGH ?",opts:["Une par escalier","Une par compartiment","Une par facade accessible","Un nombre défini par la commission de sécurité compétente","Aucune des réponses précédentes"],ans:[0]},
+  {q:"En IGH, quel est le diamètre nominal d'une colonne séche ?",opts:["65 mm","100 mm","150 mm","200 mm","Aucune des réponses précédentes"],ans:[1]},
+  {q:"En IGH, quelle doit être la pression statique à assurer en permanence dans chaque colonne en charge ?",opts:["Comprise entre 4 et 6 bars","Comprise entre 5 et 7 bars","Comprise entre 7 et 9 bars","Variable suivant le classement","Aucune des réponses précédentes"],ans:[2]},
+  {q:"En régle générale, en IGH, quelle doit être la capacité minimale pour assurer l'alimentation des colonnes en charge ?",opts:["60 m3","90 m3","100 m3","120 m3","200 m3","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Combien d'appareils émetteurs-récepteurs radio, le service de sécurité incendie d'un IGH doit-il pouvoir mettre à disposition des pompiers ?",opts:["Deux","Quatre","Six","Aucun","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Dans le dispositif d'intercommunication avec l'escalier et le compartiment IGH, le plan du niveau doit comporter l'emplacement :",opts:["Des ouvrants de désenfumage et de leurs commandes","Des moyens de secours","Des vannes d'arrêt et du téléphone d'alerte","Des distributeurs de boissons","Du bureau d'accueil et du téléphone urbain","Aucune des réponses précédentes"],ans:[0,1,2]},
+  {q:"A quelle distance doit se trouver le raccord d'alimentation d'une colonne séche ?",opts:["20 m  d'un véhicule d'incendie et de secours","60 m maxi de l'entrée de l'établissement","60 m maxi d'un poteau d'incendie","100 m maxi d'un poteau d'incendie","Aucune des réponses précédentes"],ans:[2]},
+  {q:"En IGH, où sont placés les dispositifs phoniques permettant de donner l'alerte intérieure au PCS ?",opts:["Dans les circulations privatives","Dans les locaux à risques","Dans les locaux privatifs","Dans les combles","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Quelle est la différence essentielle entre un S.S.I de catégorie A et un S.S.I de catégorie B ? ",opts:["Le centralisateur de mise en sécurité incendie","Les dispositifs actionnés de sécurité","Le système de détection d'incendie","L'équipement de sécurité incendie","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Qu'est-ce-que l'alarme restreinte ?",opts:["Un signal direct au centre d'incendie et de secours ","Un signal d'évacuation qui prévient les occupants ","Un appel téléphonique au chef d'établissement","Un dispositif de communication entre les agents de sécurité","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Qu'est-ce que l'alarme générale ?",opts:["Un signal sonore au poste central de sécurité","Un appel direct au centre d'incendie et de secours ","Un signal sonore qui prévient les occupants d'avoir à évacuer les lieux","Un appel téléphonique général pour éviter la panique en cas d'incendie","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Parmi ces propositions, quels sont les différents types de détecteurs automatiques d'incendie ?",opts:["Thermostatique","Tactile","Thermovélocimétrique","Olfactif","Optique","Aucune des réponses précédentes"],ans:[0,2,4]},
+  {q:"A quel principe de fonctionnement associe t-on un détecteur thermovélocimétrique ?",opts:["A l'élévation de la température dans un temps donné","A l'association de l'élévation de température et de fumées","A l'association de l'élévation de température et de flammes","A l'élévation de la température et détection de vapeurs combustibles","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Quel est le niveau d'accès pour effectuer un réarmement  sur le SSI ?",opts:["Niveau d'accès 0","Niveau d'accès 1","Niveau d'accès 2","Niveau d'accès 3","Niveau d'accès 4","Niveau d'accès 5","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Un voyant rouge fixe sur l'US (unité de signalisation) indique ?",opts:["Un défaut de ligne","Une sensibilisation d'un D.A.I","Une zone en maintenance technique","Une zone mise hors service","Tous les DAS sont en position de sécurité","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Qu'indique l'Unité de Signalisation lorsqu'un \"voyant rouge\" clignote ?",opts:["Un défaut de ligne","Une zone mise hors service","Les Dispositifs Actionnés de Sécurité en position de sécurité","Les Dispositifs Actionnés de Sécurité en position d'attente","Les lampes de l'unité de signalisation sont défectueuses","Aucune des réponses précédentes"],ans:[5]},
+  {q:"Quels sont les éléments composant un SMSI ?",opts:["Un SDI","Un ou plusieurs DAS","Un ou plusieurs DM","Un CMSI","Un ou plusieurs DAI","Aucune des réponses précédentes"],ans:[1,3]},
+  {q:"Quel est la fonction de l'ECS ou TS ?",opts:["De collecter les informations provenant des DAS et de nous informer de leur état.","De mettre en sécurité le bâtiment.","De collecter les informations provenant des détecteurs et de nous informer de leur état.","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Quelle est la durée minimale de la diffusion de l'alarme générale ?",opts:["1 minute","5 minutes","10 minutes","1 heure","Aucune des réponses précédentes"],ans:[1]},
+  {q:"A quoi sert une U.G.C.I.S ?",opts:["Centraliser les informations de la détection","Commander depuis le PC les organes de sécurité","Gérer les issues de secours","Visualiser les détections","Aucune des réponses précédentes"],ans:[2]},
+  {q:"A quoi sert une U.C.M.C ?",opts:["Centraliser les informations de la détection.","Commander depuis le C.M.S.I les dispositifs actionnés de sécurité.","Gérer les issues de secours.","Visualiser les détections.","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Sur l'unité de signalisation qu'indique un voyant jaune fixe ?",opts:["Un D.A.S est en dérangement.","Un D.A.S n'est plus en position d'attente.","Tous les D.A.S sont en position d'attente.","Un D.A.S est en position de sécurité.","Tous les D.A.S sont en position de sécurité.","Aucune des réponses précédentes"],ans:[0]},
+  {q:"En ERP, on trouve des D.M dans un S.S.I de catégorie :",opts:["A","B","C","D","Aucune des réponses précédentes"],ans:[0,1,2,3]},
+  {q:"Un feu se déclare dans une circulation horizontale commune d'un IGH, quelles sont les mises en sécurité automatiques qui se déclenchent ?",opts:["Le démarrage du groupe électrogène","Le désenfumage","Le rappel des ascenseurs prioritaires","Le compartimentage","Le non arrêt des ascenseurs","Aucune des réponses précédentes"],ans:[1,3,4]},
+  {q:"Lors de la mise en route de la fonction désenfumage quels D.A.S seront sollicités ?",opts:["Les volets d'amenée d'air et d'extraction des fumées.","Les clapets de ventilation ou de climatisation.","La fermeture des portes C.F.","Le non-stop des ascenseurs dans la zône concernée.","Les coffrets de relayage.","Aucune des réponses précédentes"],ans:[0,4]},
+  {q:"Lors de la mise en route du compartimentage quels D.A.S seront sollicités ?",opts:["Les volets d'amenée d'air et d'extraction des fumées.","Les clapets de ventilation ou de climatisation.","Les portes C.F.","Les coffrets de relayage.","Aucune des réponses précédentes"],ans:[1,2]},
+  {q:"Qu'appelle-t-on le \"non-arrêt ascenseur\" ?",opts:["Les ascenseurs vont du niveau le plus bas au niveau le plus haut du bâtiment sans s'arrêter aux étages intermédiaires","Les ascenseurs ne s'arrêtent plus dans le compartiment inondé","C'est l'impossibilité de couper le courant en machinerie ascenseur","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quels sont les DAS qui participent à la fonction de désenfumage ?",opts:["Les volets de désenfumage","Les clapets coupe-feu","Les exutoires","Les diffuseurs sonores","Les ouvrants en façade","Les portes coupe-feu","Aucune des réponses précédentes"],ans:[0,2,4]},
+  {q:"Dans cette liste, quel(s) élément(s) entre(nt) dans la composition d'un S.S.I de catégorie A ?",opts:["L'unité manuelle de commande","Le centralisateur de mise en sécurité incendie","L'unité de gestion d'alerte","Les alimentations électriques de sécurité","L'agent de sécurité","L'Unité de Gestion d'Alarme","Aucune des réponses précédentes"],ans:[1,3,5]},
+  {q:"Dans quelles  catégories de S.S.I trouve-t- on un C.M.S.I  ?",opts:["Catégorie A","Catégorie B","Catégorie C","Catégorie D","Catégorie E","Aucune des réponses précédentes"],ans:[0,1]},
+  {q:"Qu'est ce qu'une U.A.E ?",opts:["Une Unité d'Aide à l'Entraînement","Une Unité d'Assistance à l'Exploitation","Une Unité Assistée d'Evacuation                                                        ","Une Unité d'Aide à l'Exploitation","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Quels élements peuvent entrer dans la composition d'un SMSI",opts:["Un SDI","Un CMSI","Des DAS","Une AES","Aucune des réponses"],ans:[1,2,3]},
+  {q:"Quel est le rôle de l'UGA ?",opts:["De donner des indications sur la position des DAS","De commander les DAS","De gerer le processus d'alarme ","De réarmer le SSI","Aucune des réponses"],ans:[2]},
+  {q:"Les détecteurs automatiques d'incendie en IGH doivent être implantés :",opts:["Dans les escaliers","Dans les circulations horizontales ","Dans le poste central de sécurité","Dans les sanitaires","Aucune des réponses précédentes"],ans:[1,2]},
+  {q:"En IGH, la diffusion de l'alarme générale sonore doit être :",opts:["Généralisée à l'ensemble de l'immeuble","Limitée aux locaux situés en infrastructure","Limitée au compartiment sinistré","Limitéé à deux compartiments","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Quelles sont les missions spécifiques du service de sécurité incendie ?",opts:["L'assistance à personne au sein des établissements où ils exercent","L'exploitation du contrôle d'accés","Le filtrage des visiteurs","La prévention des incendies","Aucune des réponses précédentes"],ans:[0,3]},
+  {q:"Parmi ces propositions, indiquer les missions du service de sécurité incendie.",opts:["Assurer la vacuité des cheminements d'évacuation jusqu'à la voie publique","Surveiller l'entretien des espaces verts","Faire appliquer les consignes en cas d'intrusion","Tenir à jour le registre de sécurité","Aucune des réponses précédentes "],ans:[0,3]},
+  {q:"Indiquer les conditions requises pour exercer l'emploi d'agent de sécurité incendie.",opts:["Aptitude médicale","Titulaire d'une qualification de secourisme à jour","Titulaire d'une habilitation électrique adaptée","Aucune des réponses précédentes"],ans:[0,1,2]},
+  {q:"Indiquer les missions d'un agent S.S.I.A.P 1.",opts:["Prévention des incendies.","Evacuation du public.","Intervention précoce face aux incendies.","Assistance à personnes.","Direction du P.C.Sécurité.","Entretien élémentaire des moyens de secours.","Aucune des réponses précédentes"],ans:[0,1,2,3,5]},
+  {q:"Indiquer dans quel(s) cas, un service de sécurité incendie est constitué obligatoirement avec des agents SSIAP.",opts:["Dans tout type d'ERP","Dans tout IGH","Seulement s'il y a des locaux à sommeil","Seulement la nuit","Uniquement pendant la présence du public","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Que signifie S.S.I.A.P ?",opts:["Système de sécurité incendie et d'accessibilité aux personnes","Service de sécurité incendie et d'aide personnelle","Service de sûreté incendie et d'aide aux personnels","Service de sûreté incendie et d'aide psychologique","Système de sécurité incendie et d'assistance à personnes","Aucune des réponses précédentes"],ans:[5]},
+  {q:"Indiquer les informations que l'on trouve dans l'Arrêté relatif au SSIAP.",opts:["Les missions des SSIAP","La rémunération des SSIAP","Le niveau de qualification des SSIAP","La formation des agents de sûreté","L'emploi des SSIAP","Aucune des réponses précédentes"],ans:[0,2,4]},
+  {q:"Qui peut utiliser une colonne sèche en ERP et en IGH ?",opts:["Le chef d'établissement","Les agents SSIAP","Le personnel","Le public","Les pompiers","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Qui peut utiliser les RIA dans un ERP ou un IGH?",opts:["Le chef d'établissement","Les agents SSIAP","Le personnel","Le public","Les pompiers","Aucune des réponses précédentes"],ans:[0,1,2,3,4]},
+  {q:"Quels documents trouve-t-on obligatoirement au P.C Sécurité ?",opts:["Le registre des entrées et sorties du personnel.","Les différents plans de l'établissement.","Les consignes générales d'incendie.","Les consignes particulières de sécurité.","Les numéros d'appel d'urgence.","Aucune des réponses précédentes."],ans:[1,2,3,4]},
+  {q:"Lors d'une ronde,vous découvrez un début d'incendie dans un local. Que faites-vous en premier ?",opts:["J'ouvre la porte sans prendre de précautions particulières","Je préviens le P.C.S","Je préviens les pompiers","Je préviens le chef du service de sécurité","Je fais évacuer l'établissement par précaution","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Les consignes générales sont destinées :",opts:["Au public et au personnel","Uniquement aux agents SSIAP","A une catégorie de personnes déterminée","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Les consignes particulières sont destinées :",opts:["Au public et au personnel","Uniquement aux agents SSIAP","A une catégorie de personnes déterminée","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Qui assure la permanence au poste de sécurité en situation de crise ?",opts:["L'agent de sécurité incendie SSIAP 1","Le chef d'équipe sécurité incendie SSIAP 2","Le directeur du site","Tout le personnel de l'établissement","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Indiquer ce que l'on doit inscrire sur la main courante ?",opts:["Les alarmes feu","Le nom des agents de sécurité incendie présents","Les départs et retours de ronde","L'heure d'arrivée et de départ du chef d'établissement","La prise et la fin de service","Aucune des réponses précédentes"],ans:[0,1,2,4]},
+  {q:"Indiquer le ou les permis que l'on doit posséder pour effectuer des travaux de soudure.",opts:["Permis de soudure","Permis de travail","Permis de fouille","Permis de feu","Permis d'incendie","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Indiquer les objectifs d'une ronde de sécurité incendie.",opts:["Vérifier l'ouverture complète des dispositifs de désenfumage","Effectuer le contrôle visuel de l'éclairage de sécurité","Tester tous les détecteurs automatique d'incendie","Vérifier les conditions de fermeture des portes coupe-feu","Contrôler systématiquement le fonctionnement des interphones d'ascenseurs","Aucune des réponses précédentes"],ans:[1,3]},
+  {q:"Indiquer les tâches entrant dans le cadre d'une ronde de sécurité incendie.",opts:["Contrôler la vacuité des dégagements","Mettre en action les extincteurs ","Contrôler le fonctionnement des interphones en IGH","vérifier les contacts de fin de course des DAS","Vérifier la présence et l'état des moyens d'extinction","Distribuer le courrier","Aucune des réponses précédentes"],ans:[0,2,4]},
+  {q:"Indiquer ce que l'on doit trouver au PCS",opts:["Un coin repas","La vidéosurveillance","Les émetteurs recepteurs portatifs","Le SSI","Les clefs ou badges pour accéder à tous les locaux","Aucune des réponses précédentes"],ans:[2,3,4]},
+  {q:"Un extincteur peut être utilisé par :",opts:["Le public","Le personnel de l'établissement","Les agents SSIAP","Les pompiers","Aucune des réponses précédentes"],ans:[0,1,2,3]},
+  {q:"Sauf dispositions particulières, quand un service sécurité est imposé avec des agents de sécurité incendie, il est composé au minimum de :",opts:["3 agents dont 1 chef d'équipe","3 agents et 1 chef d'équipe","2 agents dont 1 chef d'équipe","1 agent et 1 chef d'équipe","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Le plan schématique destiné à faciliter l'intervention des secours extérieurs doit au minimum se trouver :",opts:["Dans le bureau du chef d'établissement","A chaque entrée du bâtiment","Au PC sécurité","A l'accueil","Dans chaque local","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Indiquer le message d'alerte le plus efficace ?",opts:["Nature et localisation du sinistre / action menée","Nom / Prénom / Adresse / Nom et age des victimes / action menée","Nom de l'établissement / N° de tel / Nature du sinistre / action menée","Nom de l'établissement / N° de tel / Adresse / Nature du sinistre","Aucune des réponses précédentes"],ans:[3]},
+  {q:"Peut on mettre en œuvre un extincteur à eau pulvérisée sur une armoire électrique de 380V ?",opts:["OUI","NON","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Quelle couleur est interdite pour les effets portés au niveau du buste des agents SSIAP ?",opts:["Jaune orange","Bleu marine","Rouge foncé","Gris clair","Bleu clair","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Lors d'une ronde, vous apercevez de la fumée s'échappant d'un local technique. Que faites-vous ?",opts:["Vous regagnez le poste de sécurité pour prévenir votre chef d'équipe","Vous vous approchez et ouvrez la porte pour connaître l'étendue du sinistre","Vous saisissez un moyen d'extinction et vous ouvrez prudemment le local","Vous contactez le poste de sécurité pour prévenir de la situation découverte","Aucune des réponses précédentes"],ans:[2,3]},
+  {q:"Quels sont les points clefs d'un message d'alerte ?",opts:["L'heure de découverte de l'événement","L'adresse exacte du lieu de l'événement","L'identité des victimes éventuelles","La nature de l'événement","Aucune des réponses précédentes"],ans:[1,3]},
+  {q:"Quels sont les buts de la ronde de sécurité ?",opts:["Surveiller les points dangereux","Détecter les faits anormaux ou les dangers","Prévenir les occupants de la fermeture de l'établissement","Vérifier l'application des consignes de sécurité","Aucune des réponses précédentes"],ans:[0,1,3]},
+  {q:"La main courante :",opts:["Est tenue par le chef du service de sécurité incendie","Est un document dans lequel doivent apparaître tous les événements liés à la sécurité ","Doit être obligatoirement sur papier","Est un registre hebdomadaire des anomalies","Doit être remplie par un agent chargé de la sécurité et signée à chaque fin de service","Aucune des réponses précédentes"],ans:[1,4]},
+  {q:"En qualité d'agent de sécurité incendie, pouvez vous utiliser une nacelle de nettoyage ?",opts:["Oui","Non","Oui, sur ordre du chef de service de sécurité incendie","Oui, pour aider les ouvriers","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Dans quel cas doit-on rédiger un permis de feu dans un établissement recevant du public ?",opts:["Lors de l'utilisation d'un transpalette à gaz dans un local","A l'occasion de travaux par points chauds","A la mise en place d'une zone fumeur","Lors de la mise en fonction d'une chaudière gaz ","Aucune des réponses précédentes "],ans:[1]},
+  {q:"Parmi ces propositions, quel type d'extincteur doit-on utiliser en priorité sur un feu de tableau électrique  ?",opts:["Extincteur à eau pulvérisée","Extincteur à CO2","Extincteur à poudre","Extincteur au halon","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Parmi ces propositions, quel type d'extincteur doit-on privilégier sur un feu de matelas ?",opts:["Extincteur à eau pulvérisée","Extincteur à poudre","Extincteur à CO2","Extincteur au halon","Aucune des réponses précédentes"],ans:[0]},
+  {q:"Sur la main courante je note :",opts:["Les évènements liés à la sécurité.","La prise et la fin de service","Les interventions du personnel de sécurité.","Les messages téléphoniques pour le personnel du service.","Aucune des réponses précédentes."],ans:[0,1,2]},
+  {q:"Qu'est-ce qu'un registre de sécurité ?",opts:["Un document contenant l'état nominatif du personnel du service de sécurité incendie","Un document contenant les dates de vérification des installations de sécurité.","Un document contenant les factures des organismes agréés","Un document reprenant tout ce qui se passe journellement dans le bâtiment.","Un document précisant l'inventaire des moyens de secours.","Aucune des réponses précédentes"],ans:[0,1,4]},
+  {q:"Les secours étant en route, vous constatez que la voie engin est occupée par un véhicule en panne. Que faites-vous en premier ?",opts:["Je pars à la recherche du propriétaire","J'informe le P.C Sécurité","Je cherche du renfort pour tenter de pousser le véhicule","Je ne fais rien","J'appelle la police","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Suite à une évacuation, vous constatez l'absence d'une personne. Que faites-vous ?",opts:["Je ne fais rien","Je préviens le commandant des opérations de secours","Je pars à sa recherche","J'attends son arrivée","Je préviens mon chef d'équipe","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Lors d'une ronde vous découvrez une victime inconsciente. Que faites vous ?",opts:["Je continue la ronde et je préviens le P.C Sécurité","Je prends en charge la victime","J'alerte les pompiers","J'alerte le P.C Sécurité","Aucune des réponses précédentes"],ans:[1,3]},
+  {q:"En cours de ronde vous découvrez un début d'incendie dans le local T.G.B.T. Que faites vous ?",opts:["Je vais au PC sécurité attendre les secours","J'informe le PC sécurité par radio","Je vais accueillir les secours publics à l'accès pompiers","Je tente l'extinction en prenant les précautions d'usage","Je rassemble le personnel pour leur demander des renforts","Aucune des réponses précédentes"],ans:[1,3]},
+  {q:"En cours de ronde vous sentez une odeur suspecte. Vous :",opts:["Effectuez la levée de doute","Poursuivez votre ronde ","Prévenez votre PC Sécurité","Prévenez les pompiers","Aucune des réponses précédentes"],ans:[0,2]},
+  {q:"Vous faites une ronde et on vous prévient d'une détection incendie. Immédiatement vous : ",opts:["Rejoignez votre PC au plus vite","Effectuez la levée de doute","Poursuivez votre ronde et attendez les instructions","Prévenez les pompiers","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Lors d'une ronde d'ouverture quelle est l'action primordiale à effectuer ?",opts:["Mettre en fonction l'éclairage de remplacement","Mettre en fonction l'éclairage de sécurité","S'assurer de la vacuité des dégagements","Contrôler la pression des R.I.A","Aucune des réponses précédentes"],ans:[2]},
+  {q:"Au cours de votre ronde vous constatez qu'un  extincteur est absent. Que faites vous en premier ?",opts:["J'alerte les pompiers","J'alerte la direction","Rien","Je pars à sa recherche","J'informe le P.C.S","Aucune des réponses précédentes"],ans:[4]},
+  {q:"Lors d'une levée de doute que faites vous en premier si vous constatez qu'il y a effectivement le feu dans le local ?",opts:["J'entre en me protégeant","Je confirme l'alarme","J'arrose la porte","Je commence l'extinction","Aucune des réponses précédentes"],ans:[1]},
+  {q:"Mon chef d'équipe me demande de contrôler un travail par point chaud venant de se terminer.",opts:["Je remets en service la D.A.I.","Je contrôle les lieux du travail ","J'inspecte les locaux avoisinants","Je range les moyens d'extinction et de protection supplémentaires","Aucune des réponses précédentes"],ans:[1,2,3]},
+  {q:"Lors d'une ronde, vous découvrez un incendie dans une salle de réunion inoccupée. Il est manifestement trop tard pour maitriser le feu, que faites-vous ?",opts:["Je tente tout de même d'éteindre le feu avec un extincteur","J'ouvre les portes","Je referme la porte","Je sauve les meubles et le matériel informatique","J'informe le poste de sécurité","Je déclenche l'alarme","Aucune des réponses précédentes"],ans:[2,4,5]},
+  {q:"Qui assure la permanence au poste de sécurité ?",opts:["L'agent de sécurité incendie SSIAP 1","Le chef d'équipe sécurité incendie SSIAP 2","Le directeur du site","Tout le personnel de l'établissement","Aucune des réponses précédentes"],ans:[0,1]},
+  {q:"Lors d'une ronde, on soupçonne un début d'incendie dans un local. Que faites vous ?",opts:["J'ouvre la porte sans prendre de précautions particulières","Je ne mène aucune action car c'est dangereux","Je préviens seulement les pompiers","Je préviens seulement le chef du service de sécurité","Je fais évacuer l'établissement par précaution","Aucune des réponses précédentes"],ans:[5]},
+  {q:"Où se trouve le bureau d'Adil ?",opts:["Salle 5","Bureau de Béatrice","Toilettes des Femmes","Toilettes des Hommes","Salle Tatamis"],ans:[3],bonus:true}
+];
+
+// ══════════════════════════════════════
+// ÉTAT DU JEU
+// ══════════════════════════════════════
+let sessionQuestions = [];
+let userAnswers = [];
+let currentQ = 0;
+let currentMode = 'chrono'; // 'chrono' ou 'training'
+let currentQcmIdx = null;
+let timerInterval = null;
+let timeLeft = 60;
+
+// ══════════════════════════════════════
+// RÉPARTITION DES QCM D'ENTRAÎNEMENT
+// ══════════════════════════════════════
+const QCM_SIZE = 30;
+const TRAINING_QCMS = (() => {
+  const seen = new Set();
+  const unique = QUESTIONS.filter(q => {
+    if (seen.has(q.q)) return false;
+    seen.add(q.q);
+    return true;
+  });
+  const groups = [];
+  for (let i = 0; i < unique.length; i += QCM_SIZE) {
+    groups.push(unique.slice(i, i + QCM_SIZE));
+  }
+  return groups;
+})();
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+document.getElementById('total-questions-count').textContent = QUESTIONS.length;
+document.getElementById('total-qcm-count').textContent = TRAINING_QCMS.length;
+renderExamBestScore();
+
+document.getElementById('btn-start-chrono').addEventListener('click', startChronoExam);
+document.getElementById('btn-start-training').addEventListener('click', showQcmSelection);
+
+// ══════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ══════════════════════════════════════
+// MODE EXAMEN CHRONO
+// ══════════════════════════════════════
+function startChronoExam() {
+  currentMode = 'chrono';
+
+  const seen = new Set();
+  const unique = QUESTIONS.filter(q => {
+    if (seen.has(q.q)) return false;
+    seen.add(q.q);
+    return true;
+  });
+
+  sessionQuestions = shuffle(unique).slice(0, 30);
+  userAnswers = sessionQuestions.map(() => []);
+  currentQ = 0;
+
+  document.getElementById('screen-home').style.display = 'none';
+  document.getElementById('screen-select-qcm').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  document.getElementById('timer-wrap').classList.remove('hidden');
+  renderQuestion();
+}
+
+// ══════════════════════════════════════
+// MODE ENTRAÎNEMENT — SÉLECTION QCM
+// ══════════════════════════════════════
+// ══════════════════════════════════════
+// MEILLEURS SCORES PERSO (localStorage)
+// ══════════════════════════════════════
+function getBestScore(qcmIdx) {
+  try {
+    const v = localStorage.getItem('ssiap_qcm_best_' + qcmIdx);
+    return v ? JSON.parse(v) : null;
+  } catch(e) { return null; }
+}
+
+function setBestScore(qcmIdx, score, total) {
+  const pct = Math.round(score/total*100);
+  const current = getBestScore(qcmIdx);
+  if (!current || pct > current.pct) {
+    localStorage.setItem('ssiap_qcm_best_' + qcmIdx, JSON.stringify({ score, total, pct }));
+  }
+}
+
+function getBestExamScore() {
+  try {
+    const v = localStorage.getItem('ssiap_exam_best');
+    return v ? JSON.parse(v) : null;
+  } catch(e) { return null; }
+}
+
+function setBestExamScore(score, total) {
+  const pct = Math.round(score/total*100);
+  const current = getBestExamScore();
+  if (!current || pct > current.pct) {
+    localStorage.setItem('ssiap_exam_best', JSON.stringify({ score, total, pct }));
+  }
+  renderExamBestScore();
+}
+
+function renderExamBestScore() {
+  const best = getBestExamScore();
+  const el = document.getElementById('exam-best-score');
+  if (best) {
+    el.innerHTML = `30 questions tirées au hasard · <span style="color:var(--vert);font-weight:700;">🏆 Meilleur : ${best.score}/${best.total} (${best.pct}%)</span>`;
+  } else {
+    el.textContent = '30 questions tirées au hasard parmi toutes les questions';
+  }
+}
+
+function showQcmSelection() {
+  document.getElementById('screen-home').style.display = 'none';
+  document.getElementById('screen-select-qcm').style.display = 'block';
+
+  const body = document.getElementById('qcm-select-body');
+  body.innerHTML = TRAINING_QCMS.map((group, idx) => {
+    const best = getBestScore(idx);
+    const bestHtml = best
+      ? `<span style="color:var(--vert);font-weight:700;">🏆 ${best.score}/${best.total} (${best.pct}%)</span>`
+      : `<span style="color:var(--sub);">Pas encore tenté</span>`;
+    return `
+    <div class="qcm-card" onclick="startTrainingQcm(${idx})">
+      <div class="qcm-card-num">${idx+1}</div>
+      <div class="qcm-card-info">
+        <div class="qcm-card-title">QCM ${idx+1}</div>
+        <div class="qcm-card-sub">${group.length} questions · ${bestHtml}</div>
+      </div>
+      <div class="qcm-card-arrow">→</div>
+    </div>
+  `;
+  }).join('');
+}
+
+function startTrainingQcm(idx) {
+  currentMode = 'training';
+  currentQcmIdx = idx;
+  sessionQuestions = TRAINING_QCMS[idx];
+  userAnswers = sessionQuestions.map(() => []);
+  currentQ = 0;
+
+  document.getElementById('screen-select-qcm').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  document.getElementById('timer-wrap').classList.add('hidden');
+  renderQuestion();
+}
+
+// ══════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 60;
+  updateTimerDisplay();
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      advanceQuestion();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timer-circle');
+  el.textContent = timeLeft;
+  el.classList.remove('warning', 'danger', 'safe');
+  if (timeLeft <= 10) el.classList.add('danger');
+  else if (timeLeft <= 30) el.classList.add('warning');
+  else el.classList.add('safe');
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+}
+
+// ══════════════════════════════════════
+// RENDU QUESTION
+// ══════════════════════════════════════
+function renderQuestion() {
+  const q = sessionQuestions[currentQ];
+  const total = sessionQuestions.length;
+
+  document.getElementById('q-num').textContent = `Question ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('quiz-counter').textContent = `${currentQ + 1} / ${total}`;
+  document.getElementById('progress-fill').style.width = `${((currentQ+1)/total)*100}%`;
+
+  document.getElementById('q-hint').textContent = '';
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+
+  // Les options restent toujours dans l'ordre 1,2,3,4...
+  const shuffledOpts = q.opts.map((o, i) => ({ text: o, origIdx: i }));
+
+  shuffledOpts.forEach(({ text, origIdx }) => {
+    const isSelected = userAnswers[currentQ].includes(origIdx);
+    const div = document.createElement('div');
+    div.className = 'option-item' + (isSelected ? ' selected' : '');
+    div.innerHTML = `
+      <div class="option-check">${isSelected ? '✓' : ''}</div>
+      <div class="option-text">${origIdx+1}. ${text}</div>
+    `;
+    div.addEventListener('click', () => toggleOption(origIdx, div));
+    list.appendChild(div);
+  });
+
+  // Boutons nav
+  const btnNext = document.getElementById('btn-next');
+  const btnFinish = document.getElementById('btn-finish');
+
+  if (currentQ === total - 1) {
+    btnNext.classList.add('hidden');
+    btnFinish.classList.remove('hidden');
+  } else {
+    btnNext.classList.remove('hidden');
+    btnFinish.classList.add('hidden');
+  }
+
+  // Timer : uniquement en mode chrono
+  if (currentMode === 'chrono') {
+    startTimer();
+  }
+}
+
+function toggleOption(origIdx, el) {
+  const ans = userAnswers[currentQ];
+  const i = ans.indexOf(origIdx);
+  if (i === -1) {
+    ans.push(origIdx);
+    el.classList.add('selected');
+    el.querySelector('.option-check').textContent = '✓';
+  } else {
+    ans.splice(i, 1);
+    el.classList.remove('selected');
+    el.querySelector('.option-check').textContent = '';
+  }
+}
+
+function advanceQuestion() {
+  stopTimer();
+  if (currentQ < sessionQuestions.length - 1) {
+    currentQ++;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  } else {
+    finishQuiz();
+  }
+}
+
+function nextQuestion() {
+  advanceQuestion();
+}
+
+// ══════════════════════════════════════
+// TERMINER LE QUIZ
+// ══════════════════════════════════════
+function finishQuiz() {
+  stopTimer();
+  let score = 0;
+  const corrections = [];
+
+  sessionQuestions.forEach((q, idx) => {
+    const userAns = [...userAnswers[idx]].sort((a,b)=>a-b);
+    const correctAns = [...q.ans].sort((a,b)=>a-b);
+    const isCorrect = JSON.stringify(userAns) === JSON.stringify(correctAns);
+
+    if (isCorrect) score++;
+
+    corrections.push({ q: q.q, opts: q.opts, userAns, correctAns, isCorrect });
+  });
+
+  // Sauvegarder le meilleur score
+  if (currentMode === 'training' && currentQcmIdx !== null) {
+    setBestScore(currentQcmIdx, score, sessionQuestions.length);
+  } else if (currentMode === 'chrono') {
+    setBestExamScore(score, sessionQuestions.length);
+  }
+
+  // Afficher résultats
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-results').style.display = 'block';
+
+  const pct = Math.round(score / sessionQuestions.length * 100);
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-denom').textContent = `/ ${sessionQuestions.length}`;
+  document.getElementById('res-pct').textContent = `${pct}%`;
+
+  let msg = '', color = '';
+  if (pct >= 80) { msg = '✅ Excellent ! Tu maîtrises le programme.'; color = '#059669'; }
+  else if (pct >= 60) { msg = '👍 Bien ! Quelques points à retravailler.'; color = '#D97706'; }
+  else { msg = '💪 Continue à réviser, tu vas y arriver !'; color = '#D0312D'; }
+
+  document.getElementById('res-msg').textContent = msg;
+  document.getElementById('res-pct').style.color = color;
+
+  // Corrections
+  const list = document.getElementById('corrections-list');
+  list.innerHTML = '<h3 style="margin-bottom:16px;font-size:16px;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;">Corrections détaillées</h3>';
+
+  corrections.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = `correction-item ${c.isCorrect ? 'correct' : 'wrong'}`;
+
+    const status = c.isCorrect ? '✓ Correct' : '✗ Incorrect';
+    const correctTexts = c.correctAns.filter(i => c.userAns.includes(i)).map(i => `<span class="good">✓ ${i+1}. ${c.opts[i]}</span>`).join('<br>');
+    const missedTexts = c.correctAns.filter(i => !c.userAns.includes(i)).map(i => `<span class="good">${i+1}. ${c.opts[i]}</span>`).join('<br>');
+    const userWrong = c.userAns.filter(i => !c.correctAns.includes(i)).map(i => `<span class="bad">✗ ${i+1}. ${c.opts[i]}</span>`).join('<br>');
+
+    const isSingleAnswer = c.correctAns.length === 1;
+
+    let answersHtml;
+    if (isSingleAnswer && !c.isCorrect) {
+      // Une seule bonne réponse, et l'utilisateur s'est trompé : affichage simple
+      const correctIdx = c.correctAns[0];
+      answersHtml = `
+        <div style="margin-bottom:6px;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;">Bonne réponse :</div>
+        <span class="good">✓ ${correctIdx+1}. ${c.opts[correctIdx]}</span>
+        ${userWrong ? `<div style="margin-top:8px;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;">Ta réponse :</div>${userWrong}` : ''}
+        ${c.userAns.length === 0 ? '<div style="margin-top:8px;color:#666;font-style:italic;">Aucune réponse donnée</div>' : ''}
+      `;
+    } else {
+      // Plusieurs bonnes réponses possibles
+      answersHtml = `
+        <div style="margin-bottom:6px;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;">Bonne(s) réponse(s) :</div>
+        ${correctTexts || '<span style="color:#666;font-style:italic;">Aucune</span>'}
+        ${missedTexts ? `<div style="margin-top:8px;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;">Réponse(s) manquante(s) :</div>${missedTexts}` : ''}
+        ${userWrong ? `<div style="margin-top:8px;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;">Ta/tes erreur(s) :</div>${userWrong}` : ''}
+        ${c.userAns.length === 0 ? '<div style="margin-top:8px;color:#666;font-style:italic;">Aucune réponse donnée</div>' : ''}
+      `;
+    }
+
+    div.innerHTML = `
+      <div class="correction-status">${status}</div>
+      <div class="correction-q">${idx+1}. ${c.q}</div>
+      <div class="correction-answers">
+        ${answersHtml}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════
+// CLASSEMENT
+// ══════════════════════════════════════
+let currentRevisionTab = 'questions';
+
+function showRevision() {
+  document.getElementById('screen-home').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-results').style.display = 'none';
+  document.getElementById('screen-leaderboard').style.display = 'block';
+
+  currentRevisionTab = 'questions';
+  renderRevisionTab();
+}
+
+function switchRevisionTab(tab) {
+  currentRevisionTab = tab;
+  document.getElementById('tab-questions').classList.toggle('active', tab === 'questions');
+  document.getElementById('tab-acronymes').classList.toggle('active', tab === 'acronymes');
+  renderRevisionTab();
+  document.getElementById('lb-body').scrollIntoView({ behavior: 'instant', block: 'start' });
+}
+
+function renderRevisionTab() {
+  const body = document.getElementById('lb-body');
+
+  if (currentRevisionTab === 'acronymes') {
+    body.innerHTML = ACRONYMES.map(group => `
+      <div class="acro-group">
+        <div class="acro-group-title">${group.cat}</div>
+        ${group.items.map(a => `
+          <div class="acro-item">
+            <div class="acro-tag">${a.a}</div>
+            <div class="acro-def">${a.d}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+    return;
+  }
+
+  body.innerHTML = QUESTIONS.filter(q => !q.bonus).map((q, idx) => {
+    const optsHtml = q.opts.map((o, i) => {
+      return `<div style="padding:8px 12px;border-radius:8px;margin-bottom:4px;background:var(--gris-bg);color:var(--blanc);">${i+1}. ${o}</div>`;
+    }).join('');
+
+    const correctNums = [...q.ans].sort((a,b)=>a-b).map(i => i+1).join('');
+
+    return `
+      <div class="stats-card">
+        <div style="font-size:11px;font-weight:700;color:var(--feu);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Question ${idx+1}</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+          <div style="font-size:15px;font-weight:700;line-height:1.4;">${q.q}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:900;color:var(--vert);flex-shrink:0;">${correctNums}</div>
+        </div>
+        ${optsHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function showHome() {
+  document.getElementById('screen-leaderboard').style.display = 'none';
+  document.getElementById('screen-results').style.display = 'none';
+  document.getElementById('screen-select-qcm').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-home').style.display = 'flex';
+  renderExamBestScore();
+}
+
+function retryQuiz() {
+  document.getElementById('screen-results').style.display = 'none';
+  document.getElementById('screen-home').style.display = 'flex';
+  renderExamBestScore();
+}
+</script>
+</body>
+</html>
